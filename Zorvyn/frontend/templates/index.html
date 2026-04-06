@@ -1,0 +1,238 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Finance Dashboard</title>
+  <link rel="stylesheet" href="{% static 'styles.css' %}">
+</head>
+<body>
+  <header>
+    <h1>Finance Dashboard</h1>
+    <p>Authenticate and view dashboard analytics for income, expense, and trends.</p>
+  </header>
+
+  <main>
+    <section id="login-section">
+      <h2>Login</h2>
+      <form id="login-form">
+        <label>
+          Email
+          <input type="email" id="email" required>
+        </label>
+        <label>
+          Password
+          <input type="password" id="password" required>
+        </label>
+        <button type="submit">Sign in</button>
+      </form>
+      <p class="switch-action">
+        New here? <button type="button" id="show-register-button">Create account</button>
+      </p>
+      <form id="register-form" hidden>
+        <h2>Register</h2>
+        <label>
+          Name
+          <input type="text" id="register-name" required>
+        </label>
+        <label>
+          Email
+          <input type="email" id="register-email" required>
+        </label>
+        <label>
+          Password
+          <input type="password" id="register-password" required minlength="8">
+        </label>
+        <button type="submit">Register</button>
+      </form>
+      <p class="switch-action" hidden id="register-login-toggle">
+        Already have an account? <button type="button" id="show-login-button">Sign in</button>
+      </p>
+      <p id="auth-message"></p>
+    </section>
+
+    <section id="dashboard-section" hidden>
+      <nav class="nav-menu">
+        <button type="button" id="nav-dashboard" class="nav-button active">Dashboard</button>
+        <button type="button" id="nav-transactions" class="nav-button">Transactions</button>
+        <button type="button" id="nav-users" class="nav-button" style="display: none;">Users</button>
+        <button type="button" id="logout-button" class="secondary">Logout</button>
+      </nav>
+
+      <div id="dashboard-content">
+        <h2>Summary</h2>
+        <div class="summary-grid">
+          <div class="card"><strong>Total income</strong><span id="total-income">-</span></div>
+          <div class="card"><strong>Total expense</strong><span id="total-expense">-</span></div>
+          <div class="card"><strong>Net balance</strong><span id="net-balance">-</span></div>
+        </div>
+
+        <div class="details">
+          <div>
+            <h3>Category Totals</h3>
+            <table>
+              <thead><tr><th>Category</th><th>Type</th><th>Total</th></tr></thead>
+              <tbody id="category-totals"></tbody>
+            </table>
+          </div>
+          <div>
+            <h3>Monthly Trends</h3>
+            <table>
+              <thead><tr><th>Month</th><th>Type</th><th>Total</th></tr></thead>
+              <tbody id="monthly-trends"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div>
+          <h3>Recent Activity</h3>
+          <table>
+            <thead><tr><th>Date</th><th>Type</th><th>Category</th><th>Amount</th><th>Notes</th></tr></thead>
+            <tbody id="recent-activity"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="transactions-content" hidden>
+        <h2>Transactions</h2>
+        <div class="actions">
+          <button type="button" id="add-transaction-button" class="primary">Add Transaction</button>
+        </div>
+
+        <div class="filters">
+          <form id="filter-form">
+            <label>
+              Start Date
+              <input type="date" id="start-date">
+            </label>
+            <label>
+              End Date
+              <input type="date" id="end-date">
+            </label>
+            <label>
+              Category
+              <input type="text" id="filter-category" placeholder="Filter by category">
+            </label>
+            <label>
+              Type
+              <select id="filter-type">
+                <option value="">All Types</option>
+                <option value="INCOME">Income</option>
+                <option value="EXPENSE">Expense</option>
+              </select>
+            </label>
+            <button type="submit">Filter</button>
+            <button type="button" id="clear-filters">Clear</button>
+          </form>
+        </div>
+
+        <table id="transactions-table">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Type</th>
+              <th>Category</th>
+              <th>Amount</th>
+              <th>Notes</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="transactions-list"></tbody>
+        </table>
+      </div>
+
+      <div id="users-content" hidden>
+        <h2>User Management</h2>
+        <div class="actions">
+          <button type="button" id="add-user-button" class="primary">Add User</button>
+        </div>
+
+        <table id="users-table">
+          <thead>
+            <tr>
+              <th>Email</th>
+              <th>Name</th>
+              <th>Role</th>
+              <th>Active</th>
+              <th>Created</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="users-list"></tbody>
+        </table>
+      </div>
+
+      <!-- Transaction Modal -->
+      <div id="transaction-modal" class="modal" hidden>
+        <div class="modal-content">
+          <span class="close" id="close-transaction-modal">&times;</span>
+          <h3 id="transaction-modal-title">Add Transaction</h3>
+          <form id="transaction-form">
+            <label>
+              Amount
+              <input type="number" id="transaction-amount" step="0.01" required>
+            </label>
+            <label>
+              Type
+              <select id="transaction-type" required>
+                <option value="INCOME">Income</option>
+                <option value="EXPENSE">Expense</option>
+              </select>
+            </label>
+            <label>
+              Category
+              <input type="text" id="transaction-category" required>
+            </label>
+            <label>
+              Date
+              <input type="date" id="transaction-date" required>
+            </label>
+            <label>
+              Notes
+              <textarea id="transaction-notes"></textarea>
+            </label>
+            <button type="submit">Save</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- User Modal -->
+      <div id="user-modal" class="modal" hidden>
+        <div class="modal-content">
+          <span class="close" id="close-user-modal">&times;</span>
+          <h3 id="user-modal-title">Add User</h3>
+          <form id="user-form">
+            <label>
+              Name
+              <input type="text" id="user-name" required>
+            </label>
+            <label>
+              Email
+              <input type="email" id="user-email" required>
+            </label>
+            <label>
+              Password
+              <input type="password" id="user-password" required minlength="8">
+            </label>
+            <label>
+              Role
+              <select id="user-role" required>
+                <option value="VIEWER">Viewer</option>
+                <option value="ANALYST">Analyst</option>
+                <option value="ADMIN">Admin</option>
+              </select>
+            </label>
+            <label>
+              <input type="checkbox" id="user-active" checked> Active
+            </label>
+            <button type="submit">Save</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="{% static 'app.js' %}?v=2"></script>
+</body>
+</html>
