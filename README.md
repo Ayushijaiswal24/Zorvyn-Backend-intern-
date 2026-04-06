@@ -1,6 +1,7 @@
+
 💰 Finance Dashboard Backend API
 
-A production-ready backend system for managing financial data with role-based access control (RBAC), analytics endpoints, and clean modular architecture.
+A production-ready backend system for managing financial data with Role-Based Access Control (RBAC), analytics endpoints, and a clean modular architecture.
 
 This project demonstrates backend engineering best practices including API design, data modeling, validation, and access control enforcement.
 
@@ -34,8 +35,8 @@ Analyst → Read + analytics
 Viewer → Dashboard-only access
 User activation/deactivation
 2. Financial Records
-CRUD operations for transactions
-Fields:
+Full CRUD operations for transactions
+Fields include:
 Amount
 Type (Income / Expense)
 Category
@@ -49,13 +50,13 @@ Category-wise aggregation
 Recent transactions
 Time-based trends
 4. Filtering & Querying
-Filter by:
+Filter transactions by:
 Date range
 Category
 Transaction type
 5. Validation & Error Handling
 Input validation (e.g., amount > 0)
-Consistent API responses
+Consistent API response structure
 Proper HTTP status codes
 🏗️ System Design
 
@@ -68,23 +69,23 @@ finance_backend/
 ├── dashboard/    # Aggregation APIs
 ├── core/         # Permissions & utilities
 │
-├── config/       # Settings
+├── config/       # Project settings
 └── manage.py
-Design Principles:
+Design Principles
 Separation of concerns
 Scalable app structure
-Clean API layer using DRF
+Clean API layer using Django REST Framework
 Centralized permission handling
 🛠️ Tech Stack
 Layer	Technology
 Backend	Django, DRF
 Database	SQLite
 Auth	JWT (optional)
-Tools	VS Code, GitHub Copilot
+Tools	VS Code, Git, GitHub
 ⚙️ Setup & Installation
 1. Clone Repository
-git clone https://github.com/your-username/finance-dashboard-backend.git
-cd finance-dashboard-backend
+git clone https://github.com/Ayushijaiswal24/Zorvyn-Backend-intern-.git
+cd Zorvyn-Backend-intern-
 2. Create Virtual Environment
 python -m venv venv
 venv\Scripts\activate   # Windows
@@ -110,7 +111,7 @@ GET    /api/transactions/
 POST   /api/transactions/
 PUT    /api/transactions/{id}/
 DELETE /api/transactions/{id}/
-Filters:
+Filters
 /api/transactions/?type=income
 /api/transactions/?category=food
 /api/transactions/?start_date=2025-01-01&end_date=2025-02-01
@@ -126,7 +127,7 @@ GET /api/dashboard/trends/
 }
 🔐 Access Control
 Role	Permissions
-Admin	Full access (CRUD + users)
+Admin	Full access (CRUD + user management)
 Analyst	Read transactions + analytics
 Viewer	Dashboard-only access
 
@@ -139,7 +140,7 @@ name
 role
 is_active
 Transaction
-user (FK)
+user (ForeignKey)
 amount
 type
 category
@@ -147,12 +148,12 @@ date
 notes
 ⚖️ Assumptions
 Single currency system
-Categories are free-text (no separate table)
+Categories are stored as free-text
 Each transaction belongs to one user
-No multi-tenant organization structure
+No multi-tenant architecture
 🔄 Trade-offs
 Decision	Trade-off
 SQLite	Simplicity over scalability
-No caching	Simpler logic, slower analytics at scale
+No caching	Simpler logic, slower at scale
 Basic RBAC	No fine-grained permissions
-No async processing	Simpler implementation
+No async tasks	Simpler implementation
